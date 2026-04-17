@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPhone - Smart Learning Device for Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #001f3f;
+            --secondary-color: #0074d9;
+            --accent-color: #2ecc40;
+            --text-light: #f0f0f0;
+            --text-dark: #001f3f;
+            --bg-light: #f8f9fa;
+            --bg-dark: #0a1428;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(46, 204, 64, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(46, 204, 64, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(46, 204, 64, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Product Gallery */
+        .gallery {
+            background-color: var(--bg-light);
+            padding: 5rem 2rem;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            background: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            perspective: 1000px;
+        }
+
+        .phone {
+            position: relative;
+            width: 180px;
+            height: 320px;
+            background: linear-gradient(135deg, #1a1a2e, #0a1428);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transform: rotateY(-15deg) rotateX(5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .phone {
+            transform: rotateY(-5deg) rotateX(2deg);
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 25px 25px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .camera-dot {
+            width: 6px;
+            height: 6px;
+            background: #333;
+            border-radius: 50%;
+            margin: 0 8px;
+        }
+
+        .phone-screen {
+            position: absolute;
+            top: 45px;
+            left: 8px;
+            right: 8px;
+            bottom: 50px;
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.6) 0%, rgba(0, 116, 217, 0.6) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .phone-home {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 35px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .phone-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 10px solid #1a1a2e;
+            border-radius: 40px;
+            pointer-events: none;
+        }
+
+        .camera-bump {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), rgba(0,0,0,0.5));
+            border-radius: 15px;
+            z-index: 9;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .camera-lens {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.4), #222);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .gallery-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Specifications */
+        .specs {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .specs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .spec-item {
+            background: rgba(46, 204, 64, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .spec-item h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-item p {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .price-card.featured {
+            border: 3px solid var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .price-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--bg-dark));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .price-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .price-features {
+            padding: 2rem;
+        }
+
+        .price-features li {
+            list-style: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .price-footer {
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: rgba(46, 204, 64, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .benefit-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .benefit-card ul {
+            list-style-position: inside;
+            line-height: 1.9;
+        }
+
+        .benefit-card li {
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .gallery-grid,
+            .specs-grid,
+            .pricing-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .features,
+            .gallery,
+            .specs,
+            .pricing,
+            .benefits {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">📱 EduPhone</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#gallery">Models</a></li>
+                <li><a href="#specs">Specs</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Smarter Choice for Student Learning</h1>
+            <p>EduPhone - Purpose-built iPhones designed for educational excellence with parental controls, learning apps, and secure connectivity.</p>
+            <button class="cta-button" onclick="scrollToSection('#pricing')">Order Your EduPhone</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose EduPhone?</h2>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎓</div>
+                <h3>Learning Focus</h3>
+                <p>Pre-loaded with educational apps like Khan Academy, Duolingo, and study tools designed for academic success.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                <h3>Parental Controls</h3>
+                <p>Advanced monitoring features allow parents to set screen time limits and track location for safety.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🔒</div>
+                <h3>Digital Safety</h3>
+                <p>Enhanced security with app restrictions, content filtering, and protection against inappropriate content.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3>Powerful Performance</h3>
+                <p>Latest A-series chips ensure smooth multitasking and fast performance for educational applications.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎨</div>
+                <h3>Creative Tools</h3>
+                <p>Built-in GarageBand, iMovie, and Procreate support for creative learning and artistic expression.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📱</div>
+                <h3>School Integration</h3>
+                <p>Compatible with Google Classroom, Microsoft Teams, and other educational platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-container">
+            <h2 class="section-title">EduPhone Models</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <div class="gallery-image">
+                        <div class="phone">
+                            <div class="phone-notch">
+                                <div class="camera-dot"></div>
+                                <div class="camera-dot"></div>
+                            </div>
+                            <div class="camera-bump">
+                                <div class="camera-lens"></div>
+                            </div>
+                            <div class="phone-screen">SE</div>
+                            <div class="phone-home"></div>
+                            <div class="phone-frame"></div>
+                        </div>
+                    </div>
+                    <h3>EduPhone SE</h3>
+                    <p>Perfect for younger students. Compact size, affordable price, all essential features.</p>
+                </div>
+                <div class="gallery-item fade-in">
+                    <div class="gallery-image">
+                        <div class="phone" style="width: 190px; height: 340px;">
+                            <div class="phone-notch">
+                                <div class="camera-dot"></div>
+                                <div class="camera-dot"></div>
+                            </div>
+                            <div class="camera-bump" style="width: 70px; height: 70px;">
+                                <div class="camera-lens" style="width: 35px; height: 35px;"></div>
+                            </div>
+                            <div class="phone-screen">STD</div>
+                            <div class="phone-home"></div>
+                            <div class="phone-frame"></div>
+                        </div>
+                    </div>
+                    <h3>EduPhone Standard</h3>
+                    <p>Ideal for high school students. Larger display, better camera, enhanced performance.</p>
+                </div>
+                <div class="gallery-item fade-in">
+                    <div class="gallery-image">
+                        <div class="phone" style="width: 195px; height: 350px;">
+                            <div class="phone-notch">
+                                <div class="camera-dot"></div>
+                                <div class="camera-dot"></div>
+                            </div>
+                            <div class="camera-bump" style="width: 75px; height: 75px;">
+                                <div class="camera-lens" style="width: 40px; height: 40px;"></div>
+                            </div>
+                            <div class="phone-screen">PRO</div>
+                            <div class="phone-home"></div>
+                            <div class="phone-frame"></div>
+                        </div>
+                    </div>
+                    <h3>EduPhone Pro</h3>
+                    <p>For advanced learners. Professional-grade tools, largest screen, premium features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="specs" id="specs">
+        <div class="specs-container">
+            <h2 class="section-title">Technical Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <h4>Display</h4>
+                    <p>Liquid Retina LCD</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Processor</h4>
+                    <p>A15 Bionic Chip</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Camera</h4>
+                    <p>12MP Dual Camera</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Battery</h4>
+                    <p>All-Day Battery Life</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Storage</h4>
+                    <p>128GB / 256GB / 512GB</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Warranty</h4>
+                    <p>3-Year School Protection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Pricing Plans</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="price-header">
+                    <h3>EduPhone SE</h3>
+                    <div class="price">$299</div>
+                </div>
+                <ul class="price-features">
+                    <li>5.4" Display</li>
+                    <li>128GB Storage</li>
+                    <li>A15 Chip</li>
+                    <li>1 Year Warranty</li>
+                    <li>Parental Controls</li>
+                </ul>
+                <div class="price-footer">
+                    <button class="cta-button" onclick="alert('Added to cart!')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="price-card featured">
+                <div class="price-header">
+                    <h3>EduPhone Standard</h3>
+                    <div class="price">$499</div>
+                </div>
+                <ul class="price-features">
+                    <li>6.1" Display</li>
+                    <li>256GB Storage</li>
+                    <li>A15 Chip</li>
+                    <li>2 Year Warranty</li>
+                    <li>Advanced Parental Controls</li>
+                    <li>School Management Suite</li>
+                </ul>
+                <div class="price-footer">
+                    <button class="cta-button" onclick="alert('Added to cart!')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="price-card">
+                <div class="price-header">
+                    <h3>EduPhone Pro</h3>
+                    <div class="price">$699</div>
+                </div>
+                <ul class="price-features">
+                    <li>6.7" Display</li>
+                    <li>512GB Storage</li>
+                    <li>A15 Pro Chip</li>
+                    <li>3 Year Warranty</li>
+                    <li>ProMotion Display</li>
+                    <li>Professional Tools</li>
+                </ul>
+                <div class="price-footer">
+                    <button class="cta-button" onclick="alert('Added to cart!')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="benefits-container">
+            <h2 class="section-title">School & Parent Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <h3>For Students</h3>
+                    <ul>
+                        <li>Dedicated learning environment</li>
+                        <li>Access to exclusive educational content</li>
+                        <li>Enhanced focus with distraction management</li>
+                        <li>Collaboration tools for group projects</li>
+                        <li>Offline access to course materials</li>
+                    </ul>
+                </div>
+                <div class="benefit-card fade-in">
+                    <h3>For Parents</h3>
+                    <ul>
+                        <li>Real-time screen time monitoring</li>
+                        <li>Location tracking for safety</li>
+                        <li>App permission management</li>
+                        <li>Scheduled downtime settings</li>
+                        <li>Communication logs review</li>
+                    </ul>
+                </div>
+                <div class="benefit-card fade-in">
+                    <h3>For Schools</h3>
+                    <ul>
+                        <li>Bulk purchasing discounts</li>
+                        <li>Mobile Device Management (MDM)</li>
+                        <li>Custom app deployment</li>
+                        <li>IT support and maintenance</li>
+                        <li>Easy integration with existing systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 EduPhone. Empowering Education Through Technology | Protecting Young Learners</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll
+        function scrollToSection(selector) {
+            const element = document.querySelector(selector);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Fade-in Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active Navigation Link
+        window.addEventListener('scroll', () => {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.clientHeight;
+                const id = section.getAttribute('id');
+
+                if (window.pageYOffset >= top - 200 && window.pageYOffset < top + height) {
+                    navLinks.forEach(link => {
+                        link.style.color = 'white';
+                    });
+                    if (document.querySelector(`.nav-links a[href="#${id}"]`)) {
+                        document.querySelector(`.nav-links a[href="#${id}"]`).style.color = '#2ecc40';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
